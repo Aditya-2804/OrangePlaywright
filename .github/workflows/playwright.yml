@@ -23,11 +23,9 @@ jobs:
     - name: Run Playwright tests
       run: npx playwright test
 
-    - name: Get Allure CLI
+    - name: Install Allure CLI
       if: ${{ !cancelled() }}
-      uses: allure-framework/allure-actions@v1
-      with:
-          allure-version: latest
+      run: npm install -g allure-commandline
 
     - name: Generate Allure Report
       if: ${{ !cancelled() }}
