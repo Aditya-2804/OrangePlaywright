@@ -13,15 +13,38 @@ jobs:
     - uses: actions/setup-node@v4
       with:
         node-version: lts/*
+
     - name: Install dependencies
       run: npm ci
+
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
+
     - name: Run Playwright tests
       run: npx playwright test
-    - uses: actions/upload-artifact@v4
+
+    - name: Get Allure CLI
       if: ${{ !cancelled() }}
+      uses: allure-framework/allure-actions@v1
+      with:
+          allure-version: latest
+
+    - name: Generate Allure Report
+      if: ${{ !cancelled() }}
+      run: allure generate allure-results --clean -o allure-report
+    
+    - name: Upload Playwright report
+      if: ${{ !cancelled() }}
+      uses: actions/upload-artifact@v4
       with:
         name: playwright-report
         path: playwright-report/
         retention-days: 1
+
+    - name: Upload Allure report
+      if: ${{ !cancelled() }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: allure-report
+        path: allure-report/
+        retention-days: 3
