@@ -1,4 +1,4 @@
-import { Expect, Locator, Page } from "@playwright/test";
+import { expect, Expect, Locator, Page } from "@playwright/test";
 
 export class DashBoardPage{
 
@@ -31,7 +31,8 @@ export class DashBoardPage{
     async navigateToPIM(){
         console.log("DashBoard Page");
         await this.PIMLink.click();
-        console.log("Navigating to PIM Page")
+        console.log("Navigating to PIM Page");
+        await this.page.waitForURL('**/pim/**');
     }
 
     async navigateToAdmin(){

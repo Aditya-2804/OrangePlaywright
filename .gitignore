@@ -7,5 +7,6 @@ node_modules/
 allure-results/
 allure-report/
 logs/
+.env
 /playwright/.cache/
 /playwright/.auth/

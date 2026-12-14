@@ -21,6 +21,9 @@ jobs:
       run: npx playwright install --with-deps
 
     - name: Run Playwright tests
+      env:
+          ORANGEHRM_USERNAME: ${{ secrets.ORANGE_USERNAME }}
+          ORANGEHRM_PASSWORD: ${{ secrets.ORANGE_PASSWORD }}
       run: npx playwright test
 
     - name: Install Allure CLI
