@@ -16,6 +16,7 @@ export class EmployeeList{
     private readonly rowEmpName:Locator;
     private readonly rowEditButton:Locator;
     private readonly rowDeleteButton:Locator;
+    private readonly rowdeleteCnf:Locator;
     private readonly userNameEMPDetails:Locator;
 
     constructor(page:Page){
@@ -35,6 +36,7 @@ export class EmployeeList{
         // this.rowDeleteButton = page.getByRole('row').filter({has:page.getByRole('button').last()});
         this.empRow = page.getByRole('row').nth(1);
         this.userNameEMPDetails = page.locator('.orangehrm-edit-employee-name').getByRole('heading',{level:6});
+        this.rowdeleteCnf = page.getByRole('button',{name:' Yes, Delete '});
     }
 
     async searchByEmpoyeeID(employeeID:string){
@@ -50,6 +52,17 @@ export class EmployeeList{
     async editEMPDetails(){
         await expect(this.empRow).toBeVisible();
         await this.rowEditButton.click();
+    }
+
+    async deleteEmployeeRow(){
+        await expect(this.empRow).toBeVisible();
+        await this.rowDeleteButton.click();
+        await this.rowdeleteCnf.click();
+        await this.page.waitForTimeout(2000);
+    }
+
+    getempRow():Locator{
+        return this.empRow;
     }
 
     async resetButtonClick(){

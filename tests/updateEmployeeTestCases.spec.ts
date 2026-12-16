@@ -39,7 +39,30 @@ test('Update Employee Personal Details',async({page})=>{
     await personalDetail.validateMaritalStat(maritalStat);
 })
 
-test('Update Contact Details and verify saved values', async({page}) => {
+test('Reject invalid or malformed Date of Birth format',async({page})=>{
+
+    const util = new Util();
+    const pimpage= new PIMPage(page);
+    const employeeDetails = new EmployeeList(page);
+    const addEmployee = new AddEmployee(page);
+    const personalDetail = new personalDetailsPage(page);
+    const JobDetails  = new JobPage(page);
+
+    await util.createAndDisplayEMPRow(page);
+
+    const dob= '18-07-1992';
+
+    await employeeDetails.editEMPDetails();
+    await personalDetail.validateHederTitle();
+    await personalDetail.updateDOB(dob);
+
+    await personalDetail.saveDetails();
+
+    await personalDetail.validateDOBErrorMessage('Should be a valid date in yyyy-dd-mm format')
+
+})
+
+test('Update Job Details and verify saved values', async({page}) => {
     
     const util = new Util();
     const pimpage= new PIMPage(page);
@@ -71,6 +94,24 @@ test('Update Contact Details and verify saved values', async({page}) => {
     await JobDetails.validateSubUnit(subUnit);
     await JobDetails.validateEmploymentStatus(employmentStatus);
 
+})
 
+test('Delete an existing non-admin user account',async ({page}) => {
+
+    const util = new Util();
+    const pimpage= new PIMPage(page);
+    const employeeDetails = new EmployeeList(page);
+    const addEmployee = new AddEmployee(page);
+    const personalDetail = new personalDetailsPage(page);
+    const JobDetails  = new JobPage(page);
+
+    await util.createAndDisplayEMPRow(page);
+
+    await page.waitForTimeout(2000);
+    await employeeDetails.deleteEmployeeRow();
+
+    await employeeDetails.searchByEmpoyeeID(employee.employeeId);
+    const empRow = await employeeDetails.getempRow();
+    await expect(empRow).not.toBeVisible();
 
 })

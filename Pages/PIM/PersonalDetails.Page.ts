@@ -16,6 +16,7 @@ export class personalDetailsPage{
     private readonly jobLink:Locator;
     private readonly saveButton:Locator;
     private readonly headerTitle:Locator;
+    private readonly dobErrormessage:Locator;
 
     constructor(page:Page){
         this.page= page;
@@ -33,6 +34,8 @@ export class personalDetailsPage{
         this.saveButton = page.getByRole('button',{name:' Save '}).first();
         // this.genderRadioButton = page.
         this.headerTitle = page.getByRole('heading',{name:'Personal Details',level:6});
+        this.dobErrormessage = page.locator('.oxd-input-group').filter({has:page.locator('label.oxd-label',{hasText:'Date of Birth'})})
+                                        .locator('.oxd-input-field-error-message');
         this.nationalityOptions = page.getByRole('option',{name:''});
         this.maritalStatOptions = page.getByRole('option',{name:''});
 
@@ -60,6 +63,10 @@ export class personalDetailsPage{
     async updateDOB(dob:string){      
         console.log('DOB: '+await this.dobDatePicker.inputValue());                  //  1999-07-18
         await this.dobDatePicker.fill(dob);
+    }
+
+    async validateDOBErrorMessage(error:string){
+        await expect(this.dobErrormessage).toHaveText(error);
     }
 
     async saveDetails(){

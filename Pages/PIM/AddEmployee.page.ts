@@ -97,6 +97,7 @@ export class AddEmployee{
         await this.fName.fill(employee.firstName);
         await this.mName.fill(employee.middleName);
         await this.lName.fill(employee.LastName);
+        await this.employeeId.fill(employee.employeeId);
 
         await this.createLoginToggle.click();
         console.log('Create Login Details clicked');
@@ -114,6 +115,33 @@ export class AddEmployee{
 
         await this.page.waitForTimeout(5000);
         await expect(this.page).not.toHaveURL(currentUrl);
+    }
+
+       async addEmployee1WithLogIn(firstName:string, middleName:string, LastName:string,employeeId:string,userName:string,password:string){
+        await expect(this.addEmployeeLabel).toBeVisible();
+
+        console.log('Filling Employee Details for Employee: '+firstName);
+        await this.fName.fill(firstName);
+        await this.mName.fill(middleName);
+        await this.lName.fill(LastName);
+        await this.employeeId.fill(employeeId);
+
+        await this.createLoginToggle.click();
+        console.log('Create Login Details clicked');
+
+        await expect(this.usernameInput).toBeVisible();
+
+        console.log('Filling credentials for username: '+userName);
+        await this.usernameInput.fill(userName);
+        await this.passwordinput.fill(password);
+        await this.confirmPasswordInput.fill(password);
+        const currentUrl = await this.page.url();
+
+        await this.saveButton.click();
+        console.log('Save button clicked')
+
+        await this.page.waitForTimeout(5000);
+        // await expect(this.page).not.toHaveURL(currentUrl);
     }
 
     async createEmployeeWithUnmatchedPass(){

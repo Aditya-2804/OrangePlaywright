@@ -23,6 +23,14 @@ test('Search employee by Employee ID and verify grid result',async({page})=>{
 
 })
 
+test('Search with a non-existent Employee ID',async({page})=> {
+
+})
+
+test('Search Employee ID with leading/trailing whitespace',async({page})=> {
+
+})
+
 test('Search employee by Employee Name autocomplete and reset filters',async({page})=>{
         const pimpage= new PIMPage(page);
         const employeeDetails = new EmployeeList(page);
